@@ -4,7 +4,7 @@
  * Architecture:
  *   1. class Butterfly       -> Represents a single animated butterfly entity
  *   2. class ButterflySystem -> Manages swarm lifecycle, physics & cursor tracking
- *   3. class PortfolioUI     -> Manages interactive UI filters, theme & forms
+ *   3. class PortfolioUI     -> Manages interactive UI filters, theme, lightbox & forms
  * ============================================================================
  */
 
@@ -170,7 +170,7 @@ class ButterflySystem {
     // Clicking empty background spawns a butterfly at the click coordinates
     document.addEventListener('click', (e) => {
       if (!this.enabled) return;
-      if (e.target.closest('button, a, input, textarea, .glass-card')) return;
+      if (e.target.closest('button, a, input, textarea, .glass-card, .lightbox-overlay')) return;
       this.addButterfly(e.clientX, e.clientY);
     });
   }
@@ -187,7 +187,7 @@ class ButterflySystem {
 
 /**
  * Class 3: PortfolioUI
- * Encapsulates all interactive portfolio features (filters, theme toggle, modal, form).
+ * Encapsulates all interactive portfolio features (filters, theme toggle, modal, lightbox, form).
  */
 class PortfolioUI {
   constructor(butterflySystem) {
@@ -198,6 +198,7 @@ class PortfolioUI {
     this.initFilters('[data-skill-filter]', '.skill-card', 'data-category');
     this.initFilters('[data-project-filter]', '.project-card', 'data-project-category');
     this.initModal();
+    this.initImageLightbox();
     this.initContactSection();
   }
 
@@ -275,6 +276,53 @@ class PortfolioUI {
     closeBtn?.addEventListener('click', () => modal.classList.remove('open'));
     modal?.addEventListener('click', (e) => {
       if (e.target === modal) modal.classList.remove('open');
+    });
+  }
+
+  initImageLightbox() {
+    const lightbox = document.getElementById('image-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const closeBtn = document.getElementById('lightbox-close');
+
+    if (!lightbox || !lightboxImg) return;
+
+    const openLightbox = (img) => {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt || img.dataset.lightboxTitle || 'Project image preview';
+      if (lightboxCaption) {
+        lightboxCaption.textContent = img.dataset.lightboxTitle || img.alt || '';
+      }
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    };
+
+    const closeLightbox = () => {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    };
+
+    document.querySelectorAll('.project-image').forEach((img) => {
+      img.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(img);
+      });
+    });
+
+    closeBtn?.addEventListener('click', closeLightbox);
+    lightboxImg.addEventListener('click', closeLightbox);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        closeLightbox();
+      }
     });
   }
 

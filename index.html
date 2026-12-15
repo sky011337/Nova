@@ -218,68 +218,83 @@
       </div>
     </section>
 
-    <!-- Projects & Achievements Section -->
+ <!-- Projects Section -->
     <section id="projects" class="section">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">03 / Showcase</span>
-          <h2>Projects &amp; Achievements</h2>
+          <h2>Projects</h2>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Project Categories">
           <button class="filter-btn active" data-project-filter="all">All</button>
-          <button class="filter-btn" data-project-filter="oop">OOP Systems</button>
+          <button class="filter-btn" data-project-filter="multimedia">Multimedia</button>
           <button class="filter-btn" data-project-filter="web">Web Apps</button>
-          <button class="filter-btn" data-project-filter="achievement">Achievements</button>
         </div>
 
         <div class="projects-grid" id="projects-grid">
-          <article class="glass-card project-card" data-project-category="oop">
-            <span class="project-badge">Featured • SDF104</span>
-            <h3>Butterfly Particle Engine</h3>
+          <article class="glass-card project-card" data-project-category="web">
+            <span class="project-badge">Web Development • HTML Table</span>
+            <h3>All About Me</h3>
+            <img
+              src="aboutme.png"
+              alt="All About Me HTML profile table"
+              class="project-image"
+              data-lightbox-title="All About Me"
+            />
             <p class="muted">
-              An object-oriented animation system where every butterfly is an independent instance with position vectors, wing-flap speed, and cursor attraction physics.
+              Personal profile webpage built with structured HTML table rows showcasing name, age, hobbies, interests, favorite food, and life dreams.
             </p>
             <div class="tag-list">
-              <span>ES6 Classes</span><span>SVG</span><span>Physics Loop</span>
-            </div>
-          </article>
-
-          <article class="glass-card project-card" data-project-category="oop">
-            <span class="project-badge">OOP Application</span>
-            <h3>Typing Test Game (CC104)</h3>
-            <p class="muted">
-              Interactive application built for CC104 that calculates typing speed (WPM) and accuracy in real time using core data structures and algorithms.
-            </p>
-            <div class="tag-list">
-              <span>Java</span><span>Encapsulation</span><span>File I/O</span>
+              <span>HTML5</span><span>Table Layout</span><span>Profile</span>
             </div>
           </article>
 
           <article class="glass-card project-card" data-project-category="web">
-            <span class="project-badge">Web Development</span>
-            <h3>Dynamic Task &amp; Study Tracker</h3>
+            <span class="project-badge">Web Development • CSS Grid</span>
+            <h3>Grid</h3>
+            <img
+              src="iloveaisat.png"
+              alt="Grid layout featuring AISAT College - Dasmariñas emblem"
+              class="project-image"
+              data-lightbox-title="Grid"
+            />
             <p class="muted">
-              Interactive browser application with category filtering, priority sorting, and local storage persistence for academic deadlines.
+              Multi-section webpage grid layout featuring header, navigation menu, ad banners, central AISAT College emblem showcase, and footer areas.
             </p>
             <div class="tag-list">
-              <span>HTML5</span><span>CSS Grid</span><span>JavaScript</span>
+              <span>HTML5</span><span>CSS Grid</span><span>AISAT</span>
             </div>
           </article>
 
-          <article class="glass-card project-card" data-project-category="achievement">
-            <span class="project-badge">Achievement</span>
-            <h3>AISAT Computer Science Showcase</h3>
+          <article class="glass-card project-card" data-project-category="multimedia">
+            <span class="project-badge">Multimedia • Video</span>
+            <h3>Multimedia Showcase</h3>
+            <video class="project-video" controls preload="metadata">
+              <source src="multimedia.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
             <p class="muted">
-              Recognized for clean code organization, responsive UI design, and original interactive animations in Object-Oriented Programming.
+              Multimedia video project and visual edit combining motion, audio, and storytelling.
             </p>
             <div class="tag-list">
-              <span>UI/UX</span><span>Clean Code</span><span>AISAT</span>
+              <span>MP4</span><span>Video Editing</span><span>Multimedia</span>
             </div>
           </article>
         </div>
       </div>
     </section>
+
+    <!-- Image Lightbox Modal -->
+    <div id="image-lightbox" class="lightbox-overlay" aria-hidden="true">
+      <div class="lightbox-content">
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close image preview">
+          &times;
+        </button>
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
 
     <!-- Contact Section -->
     <section id="contact" class="section">
